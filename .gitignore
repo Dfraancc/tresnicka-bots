@@ -1,0 +1,10 @@
+.env
+data.json
+.venv/
+__pycache__/
+theo.json
+bot.log
+*.tmp
+# fotky lidí do veřejného repa nepatří, profilovku si dej vlastní
+avatar.png
+theo_avatar.jpg
