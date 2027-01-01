@@ -24,6 +24,11 @@ def test_due_note():
     assert bot.due_note(-2) == "po termínu (2 d)"
 
 
+def test_github_name():
+    assert bot.GH_NAME.fullmatch("max-novak") and not bot.GH_NAME.fullmatch("max@mail.cz")
+    assert not bot.GH_NAME.fullmatch("a/../b") and not bot.GH_NAME.fullmatch("-x")
+
+
 def test_unaccent():
     assert bot.unaccent("Důležité").startswith(bot.unaccent("dulezite"))
 

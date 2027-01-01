@@ -338,6 +338,33 @@ async def motivace(interaction: discord.Interaction):
     await interaction.response.send_message(f"> {random.choice(MOTIVACE)}")
 
 
+GH_TOKEN = os.environ.get("GH_TOKEN", "")
+GH_REPO = os.environ.get("GH_REPO", "Dfraancc/tresnicka-bots")
+GH_NAME = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?")
+
+
+@tree.command(name="pristup", description="Pozve tě ke kódu botů na GitHubu (zápis)")
+@app_commands.describe(github="Tvoje uživatelské jméno na GitHubu, ne e-mail")
+async def pristup(interaction: discord.Interaction, github: str):
+    github = github.strip().lstrip("@")
+    if not GH_NAME.fullmatch(github):
+        return await interaction.response.send_message(
+            "To není jméno na GitHubu. Napiš jméno z github.com/<jméno>, e-mail GitHub u osobního repa nebere.", ephemeral=True)
+    if not GH_TOKEN:
+        return await interaction.response.send_message("Pozvánky nejsou nastavené, chybí GH_TOKEN.", ephemeral=True)
+    await interaction.response.defer()
+    # vlastní session: ta sdílená posílá heslo k Nextcloudu
+    async with aiohttp.ClientSession() as gh, gh.put(
+            f"https://api.github.com/repos/{GH_REPO}/collaborators/{github}", json={"permission": "push"},
+            headers={"Authorization": f"Bearer {GH_TOKEN}", "Accept": "application/vnd.github+json"}) as r:
+        status = r.status
+    text = {201: f"poslal pozvánku pro `{github}`. Potvrď ji v e-mailu nebo na https://github.com/{GH_REPO}/invitations",
+            204: f"`{github}` už přístup má.",
+            404: f"uživatel `{github}` na GitHubu není."}.get(status, f"GitHub odpověděl chybou {status}.")
+    # veřejně, ať je vidět, kdo si o zápis řekl
+    await interaction.followup.send(f"{interaction.user.mention}: {text}", allowed_mentions=discord.AllowedMentions.none())
+
+
 @tree.command(name="stop", description="Vypne hudbu a odpojí bota")
 async def stop(interaction: discord.Interaction):
     if interaction.guild.voice_client:

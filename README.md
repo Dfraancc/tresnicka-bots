@@ -2,7 +2,7 @@
 
 Dva Discord boti pro náš server.
 
-- **Leon Green** (`bot.py`): nástěnka tasků dole v kanálu, připomínky deadlinů, nahrávání souborů na Nextcloud, hudba. Příkazy `/tasks`, `/stfu`, `/motivace`, `/hraj`, `/stop`.
+- **Leon Green** (`bot.py`): nástěnka tasků dole v kanálu, připomínky deadlinů, nahrávání souborů na Nextcloud, hudba. Příkazy `/tasks`, `/stfu`, `/motivace`, `/pristup`, `/hraj`, `/stop`.
 - **Theo Li** (`theo.py`): nástěnka zásilek se stavem z Packety.
 
 ## Spuštění
